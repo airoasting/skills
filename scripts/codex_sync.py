@@ -90,6 +90,8 @@ def frontmatter(skill_text: str) -> str:
 def codex_server(server: dict, extra_env_vars: list[str]) -> dict:
     """Claude 형식 MCP 서버 선언 하나를 Codex 형식으로 바꾼다."""
     def rel(value: str) -> str:
+        if value == ROOT_VAR:               # uv run --directory ${CLAUDE_PLUGIN_ROOT} (nara)
+            return "."
         if value.startswith(ROOT_VAR + "/"):
             return value[len(ROOT_VAR) + 1:]
         if ROOT_VAR in value:

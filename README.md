@@ -1,6 +1,6 @@
 # airoasting 스킬 마켓플레이스
 
-목표부터 검증까지 한 흐름으로 잇는 열세 가지 스킬을 **명령 두 줄로 한 번에 설치**하는 Claude Code 플러그인 마켓플레이스.
+목표부터 검증까지 한 흐름으로 잇는 열네 가지 스킬을 **명령 두 줄로 한 번에 설치**하는 Claude Code 플러그인 마켓플레이스.
 
 - 5color (클로드 프로젝트 지침 생성)
 - casting (에이전트 팀 빌더)
@@ -15,6 +15,7 @@
 - seoul-data (서울 공공데이터 실시간 조회·집계)
 - edgar (미국 SEC 공시 조회)
 - jpx (일본 상장사 결산단신 조회)
+- nara (나라장터 입찰공고 검색·적합도 판정, 저장소 이름은 nara-mcp)
 
 ## 설치 (사용자)
 
@@ -26,7 +27,7 @@ Claude Code(터미널)에서:
 ```
 
 - 첫 줄: 이 마켓플레이스를 등록합니다(저장소 이름은 아래 "게시"에서 정한 곳으로 바꿉니다).
-- 둘째 줄: 마켓플레이스의 열세 개 플러그인을 전부 설치합니다.
+- 둘째 줄: 마켓플레이스의 열네 개 플러그인을 전부 설치합니다.
 
 하나만 설치하려면 `/plugin install casting@airoasting` 처럼 씁니다.
 설치 확인은 `/plugin list`, 최신화는 `/plugin marketplace update airoasting`.
@@ -55,6 +56,7 @@ codex plugin add korean-law@airoasting
 codex plugin add seoul-data@airoasting
 codex plugin add edgar@airoasting
 codex plugin add jpx@airoasting
+codex plugin add nara@airoasting
 ```
 
 설치한 뒤 Codex를 다시 켭니다. 평소처럼 요청하면 맞는 스킬이 발동합니다(예: "이 결정, 자문단 토론으로 봐 줘"). 스킬을 직접 고르려면 입력창에 `$`를 치고 목록에서 고릅니다. 목록에는 `council:council`처럼 `플러그인:스킬` 이름으로 보입니다.
@@ -68,12 +70,14 @@ codex plugin add jpx@airoasting
 ```
 export KOREAN_LAW_OC="○○○○"
 export DART_API_KEY="○○○○"
+export G2B_SERVICE_KEY="○○○○"
 ```
 
 | 스킬 | 환경변수 | 키 받는 곳 |
 |---|---|---|
 | korean-law | `KOREAN_LAW_OC` | [법제처 Open API](https://open.law.go.kr) (무료) |
 | dart | `DART_API_KEY` | [DART 오픈API](https://opendart.fss.or.kr) (무료) |
+| nara | `G2B_SERVICE_KEY` | [공공데이터포털 나라장터 입찰공고정보서비스](https://www.data.go.kr/data/15129394/openapi.do) (무료, 낙찰 도구는 [낙찰정보서비스](https://www.data.go.kr/data/15129397/openapi.do)도 신청) |
 
 `edgar`, `jpx`, `seoul-data`는 키 없이 시작합니다. 키가 없을 때 스킬이 `/plugin configure`나 `~/.claude/...` 경로를 안내할 수 있는데, 그것은 Claude Code용 안내입니다. Codex에서는 위 환경변수가 답입니다. `codex mcp list`는 키를 넣지 않아도 `DART_API_KEY=*****`로 표시하므로, 키가 들어갔는지는 스킬을 한 번 써 봐야 압니다.
 
@@ -85,11 +89,13 @@ export DART_API_KEY="○○○○"
 
 ### 1. 각 스킬 저장소에 plugin.json 추가
 
-저장소 열세 개 각각에 `.claude-plugin/plugin.json` 파일 하나만 넣고 커밋합니다. 내용은 이 저장소의 `skill-repo-plugin-json/<이름>__plugin.json`에 준비해 뒀습니다. 열세 개 저장소 모두 이 단계를 마쳤습니다.
+저장소 열네 개 각각에 `.claude-plugin/plugin.json` 파일 하나만 넣고 커밋합니다. 내용은 이 저장소의 `skill-repo-plugin-json/<이름>__plugin.json`에 준비해 뒀습니다. 열네 개 저장소 모두 이 단계를 마쳤습니다.
 
 `korean-law`도 다른 스킬과 같은 구조입니다(2026-10-04 정리). 저장소 루트에 `SKILL.md`와 `.claude-plugin/plugin.json`이 있고, MCP 서버(`mcp/`)와 평가(`evals/`)는 같은 저장소의 하위 폴더에 있습니다. 이 스킬은 법제처 MCP 연결이 있어야 동작합니다. Claude Code 플러그인은 설치할 때 인증키(OC)를 묻고 MCP 서버를 함께 붙입니다. Codex 플러그인도 MCP 서버를 함께 붙이지만 인증키는 환경변수 `KOREAN_LAW_OC`로 받습니다.
 
 `seoul-data`는 `dart`와 같은 구조입니다(2026-11-15 추가). 플러그인을 설치하면 MCP 서버가 함께 붙고, 인증키가 없어도 체험 모드로 동작합니다. 무료 인증키는 seoul-data 저장소 README의 절차로 넣습니다.
+
+`nara`는 MCP 서버가 본체입니다(2026-11-22 추가). 저장소 이름은 `nara-mcp`이고 플러그인 이름은 `nara`입니다. 서버를 `uv run`으로 띄우므로 사용자 컴퓨터에 [uv](https://docs.astral.sh/uv/)가 있어야 하고, 의존성(mcp, httpx, olefile, pypdf)은 처음 실행할 때 uv가 설치합니다. Claude Code 플러그인은 설치할 때 공공데이터포털 인증키를 묻고, Codex는 환경변수 `G2B_SERVICE_KEY`로 받습니다. 회사 프로필과 관심 검색은 플러그인 폴더의 `data/`에 저장되므로, 플러그인을 최신화하면 다시 저장해야 할 수 있습니다.
 
 예: `airoasting/casting` 저장소에
 
@@ -115,7 +121,7 @@ git push -u origin main
 
 ### 3. 검증
 
-게시 후 실제로 `/plugin marketplace add airoasting/skills` → `/plugin install @airoasting`를 한 번 돌려 열세 가지 스킬이 다 뜨는지 확인합니다. 만약 특정 스킬이 로드되지 않으면, 그 저장소의 `SKILL.md`를 `skills/<이름>/SKILL.md`로 옮기고 plugin.json은 그대로 두면 됩니다(다중 스킬 표준 레이아웃).
+게시 후 실제로 `/plugin marketplace add airoasting/skills` → `/plugin install @airoasting`를 한 번 돌려 열네 가지 스킬이 다 뜨는지 확인합니다. 만약 특정 스킬이 로드되지 않으면, 그 저장소의 `SKILL.md`를 `skills/<이름>/SKILL.md`로 옮기고 plugin.json은 그대로 두면 됩니다(다중 스킬 표준 레이아웃).
 
 ### 4. Codex 플러그인 파일 동기화
 
@@ -150,7 +156,7 @@ python3 scripts/codex_sync.py --marketplace --check
 
 ```
 .claude-plugin/marketplace.json     ← 마켓플레이스 매니페스트 (게시 대상)
-skill-repo-plugin-json/             ← 각 스킬 저장소에 넣을 plugin.json 13개 (참고용, 게시 대상 아님)
+skill-repo-plugin-json/             ← 각 스킬 저장소에 넣을 plugin.json 14개 (참고용, 게시 대상 아님)
 .agents/plugins/marketplace.json    ← Codex용 마켓플레이스 목록 (codex_sync.py --marketplace가 만든다)
 scripts/codex_sync.py               ← Codex 플러그인 파일과 목록을 만들고 검사하는 스크립트
 scripts/codex_plugins.json          ← 그 스크립트의 정본 (환경변수, Codex 분류)

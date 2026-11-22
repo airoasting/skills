@@ -5,7 +5,7 @@
     "email": "jaydenjkang@gmail.com",
     "url": "https://github.com/airoasting"
   },
-  "description": "AI ROASTING 화이트칼라 업무 스킬 모음. 목표부터 검증까지 한 흐름으로 잇는 열세 가지 스킬을 한 번에 설치합니다.",
+  "description": "AI ROASTING 화이트칼라 업무 스킬 모음. 목표부터 검증까지 한 흐름으로 잇는 열네 가지 스킬을 한 번에 설치합니다.",
   "plugins": [
     {
       "name": "5color",
@@ -110,6 +110,14 @@
         "url": "https://github.com/airoasting/jpx.git"
       },
       "description": "일본 상장사 결산단신과 업적 예상 수정 공시로 실적, 회사 예상 이력과 진척률, 밸류에이션을 답하는 스킬(MCP 서버 포함, API 키 불필요)"
+    },
+    {
+      "name": "nara",
+      "source": {
+        "source": "url",
+        "url": "https://github.com/airoasting/nara-mcp.git"
+      },
+      "description": "조달청 나라장터 입찰공고를 말로 찾고, 제안요청서 본문을 읽고, 회사 프로필로 참가 적합도를 판정하고, 낙찰률·경쟁률을 조회하는 스킬(MCP 서버 포함, 공공데이터포털 인증키와 uv 필요)"
     }
   ]
 }

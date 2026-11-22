@@ -1,0 +1,28 @@
+{
+  "name": "nara",
+  "description": "조달청 나라장터 입찰공고를 말로 찾고, 제안요청서 본문을 읽고, 회사 프로필로 참가 적합도를 판정하고, 낙찰 통계를 조회하는 스킬과 MCP 서버 11개 도구. 공공데이터포털 인증키와 uv가 필요하다",
+  "version": "0.1.0",
+  "author": {
+    "name": "airoasting"
+  },
+  "repository": "https://github.com/airoasting/nara-mcp",
+  "license": "MIT",
+  "userConfig": {
+    "service_key": {
+      "type": "string",
+      "title": "공공데이터포털 인증키(G2B_SERVICE_KEY)",
+      "description": "data.go.kr에서 조달청_나라장터 입찰공고정보서비스를 활용신청해 받는다(낙찰 도구는 낙찰정보서비스도 신청). 비워 두면 도구가 멈춘다",
+      "sensitive": true,
+      "required": true
+    }
+  },
+  "mcpServers": {
+    "nara": {
+      "command": "uv",
+      "args": ["run", "--directory", "${CLAUDE_PLUGIN_ROOT}", "python", "server.py"],
+      "env": {
+        "G2B_SERVICE_KEY": "${user_config.service_key}"
+      }
+    }
+  }
+}

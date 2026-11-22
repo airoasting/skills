@@ -7,6 +7,7 @@
     "korean-law": {"category": "Research"},
     "seoul-data": {"category": "Research"},
     "edgar": {"category": "Research", "env_vars": ["EDGAR_NAME", "EDGAR_EMAIL", "EDGAR_USER_AGENT"]},
-    "jpx": {"category": "Research"}
+    "jpx": {"category": "Research"},
+    "nara": {"category": "Research"}
   }
 }
