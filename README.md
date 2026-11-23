@@ -95,7 +95,7 @@ export G2B_SERVICE_KEY="○○○○"
 
 `seoul-data`는 `dart`와 같은 구조입니다(2026-11-15 추가). 플러그인을 설치하면 MCP 서버가 함께 붙고, 인증키가 없어도 체험 모드로 동작합니다. 무료 인증키는 seoul-data 저장소 README의 절차로 넣습니다.
 
-`nara`는 MCP 서버가 본체입니다(2026-11-22 추가). 저장소 이름은 `nara-mcp`이고 플러그인 이름은 `nara`입니다. 서버를 `uv run`으로 띄우므로 사용자 컴퓨터에 [uv](https://docs.astral.sh/uv/)가 있어야 하고, 의존성(mcp, httpx, olefile, pypdf)은 처음 실행할 때 uv가 설치합니다. Claude Code 플러그인은 설치할 때 공공데이터포털 인증키를 묻고, Codex는 환경변수 `G2B_SERVICE_KEY`로 받습니다. 회사 프로필과 관심 검색은 플러그인 폴더의 `data/`에 저장되므로, 플러그인을 최신화하면 다시 저장해야 할 수 있습니다.
+`nara`는 MCP 서버가 본체입니다(2026-11-22 추가). 저장소 이름은 `nara-mcp`이고 플러그인 이름은 `nara`입니다. 서버를 `uv run`으로 띄우므로 사용자 컴퓨터에 [uv](https://docs.astral.sh/uv/)가 있어야 하고, 의존성(mcp, httpx, olefile, pypdf)은 처음 실행할 때 uv가 설치합니다. Claude Code 플러그인은 설치할 때 공공데이터포털 인증키를 묻고, Codex는 환경변수 `G2B_SERVICE_KEY`로 받습니다. 회사 프로필과 관심 검색은 Claude Code에서는 플러그인 데이터 폴더(`${CLAUDE_PLUGIN_DATA}`)에 남아 최신화해도 유지되고, Codex에서는 플러그인 폴더의 `data/`에 저장되어 최신화하면 다시 저장해야 할 수 있습니다. 스킬 본문은 `skills/nara/SKILL.md`에 있습니다(seoul-data와 같은 구조).
 
 예: `airoasting/casting` 저장소에
 

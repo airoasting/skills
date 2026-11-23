@@ -103,6 +103,8 @@ def codex_server(server: dict, extra_env_vars: list[str]) -> dict:
     for key, value in (server.get("env") or {}).items():
         if isinstance(value, str) and "${user_config." in value:
             env_vars.append(key)            # 설치 때 묻는 값은 Codex에 없다. 환경변수로 받는다
+        elif isinstance(value, str) and "${CLAUDE_PLUGIN_DATA}" in value:
+            continue                        # Codex에는 없는 변수다. 빼면 서버가 자기 기본 폴더를 쓴다 (nara)
         else:
             env[key] = rel(value) if isinstance(value, str) else value
     for name in extra_env_vars:
